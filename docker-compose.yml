@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  api:
+    # Build the FastAPI image from the Dockerfile.
+    build: .
+    # Load environment variables (JWT secret, etc.).
+    env_file:
+      - .env
+    # Override the MongoDB URI to use the local container.
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017
+    # Expose the FastAPI port.
+    ports:
+      - "8000:8000"
+    # Ensure MongoDB starts before the API.
+    depends_on:
+      - mongo
+
+  mongo:
+    # Use the official MongoDB image.
+    image: mongo:7
+    # Persist database data in a named volume.
+    volumes:
+      - mongo_data:/data/db
+    # Expose MongoDB for local access if needed.
+    ports:
+      - "27017:27017"
+
+volumes:
+  mongo_data:
