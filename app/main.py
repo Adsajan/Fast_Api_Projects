@@ -24,7 +24,7 @@ app.include_router(todos.router, prefix="/api/todos", tags=["todos"])
 @app.get("/")
 async def root() -> dict:
     # Basic health check endpoint.
-    return {"message": "Todo API is healthy ."}
+    return {"message": "Todo API."}
 
 
 @app.exception_handler(Exception)
